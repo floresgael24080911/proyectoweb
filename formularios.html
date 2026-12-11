@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de nuestra página</title>
+
+    <style>
+        body {
+            background-color: #fceef3;
+            font-family: Arial;
+        }
+
+        .formulario {
+            background-color: #fffafd;
+            width: 70%;
+            margin: auto;
+            padding: 25px;
+            border: 2px solid #e8b9cc;
+            border-radius: 15px;
+        }
+
+        h2 {
+            color: #bd829e;
+            text-align: center;
+        }
+
+        h3 {
+            color: #9c83b9;
+            border-bottom: 2px solid #e8d6ef;
+            padding-bottom: 8px;
+        }
+
+        .seccion {
+            background-color: #f8f1fa;
+            padding: 18px;
+            margin-top: 25px;
+            border-radius: 12px;
+            border: 1px solid #e2cce9;
+        }
+
+        input,
+        textarea {
+            padding: 9px;
+            margin: 8px;
+            max-width: 90%;
+        }
+
+        button {
+            background-color: #d99bb5;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #b88bc7;
+        }
+
+        .separador {
+            border: none;
+            border-top: 2px dashed #e8b9cc;
+            margin: 25px 0;
+        }
+
+        @media(max-width: 600px) {
+            .formulario {
+                width: 85%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="formulario">
+
+        <h2>¡Evalúa nuestra página!</h2>
+
+        <p>
+            Tu opinión es importante para conocer qué te parecieron
+            nuestros temas y mejorar el contenido.
+        </p>
+
+        <form onsubmit="enviarOpinion(event)">
+
+            <label>Nombre (opcional):</label><br>
+            <input type="text" id="nombre" placeholder="Tu nombre">
+
+            <div class="seccion">
+
+                <h3>SECCIÓN 1. METANFETAMINAS</h3>
+
+                <p><b>1. ¿Qué te pareció el diseño de esta sección?</b></p>
+                <input type="radio" name="disenoMeta" value="Excelente" required> Excelente<br>
+                <input type="radio" name="disenoMeta" value="Bueno"> Bueno<br>
+                <input type="radio" name="disenoMeta" value="Regular"> Regular<br>
+                <input type="radio" name="disenoMeta" value="Malo"> Malo<br>
+
+                <p><b>2. ¿La información sobre las metanfetaminas fue clara?</b></p>
+                <input type="radio" name="infoMeta" value="Sí" required> Sí<br>
+                <input type="radio" name="infoMeta" value="Más o menos"> Más o menos<br>
+                <input type="radio" name="infoMeta" value="No"> No<br>
+
+                <p><b>3. ¿Aprendiste algo nuevo sobre esta sustancia?</b></p>
+                <input type="radio" name="aprendizajeMeta" value="Sí" required> Sí<br>
+                <input type="radio" name="aprendizajeMeta" value="No"> No<br>
+
+                <p><b>4. ¿Qué fue lo que más te gustó de esta sección?</b></p>
+                <textarea id="gustoMeta" rows="3" cols="40" required></textarea>
+
+                <p><b>5. ¿Qué mejorarías de esta sección?</b></p>
+                <textarea id="mejoraMeta" rows="3" cols="40" required></textarea>
+
+            </div>
+
+            <div class="seccion">
+
+                <h3>SECCIÓN 2. VAPEADORES</h3>
+
+                <p><b>1. ¿Qué te pareció el diseño de esta sección?</b></p>
+                <input type="radio" name="disenoVape" value="Excelente" required> Excelente<br>
+                <input type="radio" name="disenoVape" value="Bueno"> Bueno<br>
+                <input type="radio" name="disenoVape" value="Regular"> Regular<br>
+                <input type="radio" name="disenoVape" value="Malo"> Malo<br>
+
+                <p><b>2. ¿La información sobre los vapeadores fue clara y fácil de entender?</b></p>
+                <input type="radio" name="infoVape" value="Sí" required> Sí<br>
+                <input type="radio" name="infoVape" value="Más o menos"> Más o menos<br>
+                <input type="radio" name="infoVape" value="No"> No<br>
+
+                <p><b>3. ¿Conocías los riesgos que pueden ocasionar los vapeadores?</b></p>
+                <input type="radio" name="conocimientoVape" value="Sí" required> Sí<br>
+                <input type="radio" name="conocimientoVape" value="No"> No<br>
+                <input type="radio" name="conocimientoVape" value="Algunos"> Algunos<br>
+
+                <p><b>4. ¿Qué fue lo más interesante que aprendiste sobre los vapeadores?</b></p>
+                <textarea id="gustoVape" rows="3" cols="40" required></textarea>
+
+                <p><b>5. ¿Qué mejorarías de esta sección?</b></p>
+                <textarea id="mejoraVape" rows="3" cols="40" required></textarea>
+
+            </div>
+
+            <br>
+
+            <center>
+                <button type="submit">Enviar opinión</button>
+            </center>
+
+        </form>
+    </div>
+
+    <script>
+        function enviarOpinion(event) {
+            event.preventDefault();
+
+            let nombre = document.getElementById("nombre").value;
+
+            let disenoMeta = document.querySelector('input[name="disenoMeta"]:checked').value;
+            let infoMeta = document.querySelector('input[name="infoMeta"]:checked').value;
+            let aprendizajeMeta = document.querySelector('input[name="aprendizajeMeta"]:checked').value;
+            let gustoMeta = document.getElementById("gustoMeta").value;
+            let mejoraMeta = document.getElementById("mejoraMeta").value;
+
+            let disenoVape = document.querySelector('input[name="disenoVape"]:checked').value;
+            let infoVape = document.querySelector('input[name="infoVape"]:checked').value;
+            let conocimientoVape = document.querySelector('input[name="conocimientoVape"]:checked').value;
+            let gustoVape = document.getElementById("gustoVape").value;
+            let mejoraVape = document.getElementById("mejoraVape").value;
+
+            let mensaje =
+                "EVALUACION DE NUESTRA PAGINA WEB\n\n" +
+                "Nombre: " + nombre + "\n\n" +
+
+                "SECCION 1: METANFETAMINAS\n" +
+                "Diseño: " + disenoMeta + "\n" +
+                "Información: " + infoMeta + "\n" +
+                "Aprendizaje: " + aprendizajeMeta + "\n" +
+                "Lo que más gustó: " + gustoMeta + "\n" +
+                "Sugerencias: " + mejoraMeta + "\n\n" +
+
+                "SECCION 2: VAPEADORES\n" +
+                "Diseño: " + disenoVape + "\n" +
+                "Información: " + infoVape + "\n" +
+                "Conocimiento: " + conocimientoVape + "\n" +
+                "Lo que más aprendió: " + gustoVape + "\n" +
+                "Sugerencias: " + mejoraVape;
+
+            let correo = "floresleybagael1@gmail.com";
+
+            window.location.href =
+                "mailto:" + correo +
+                "?subject=Evaluacion de nuestra pagina web" +
+                "&body=" + encodeURIComponent(mensaje);
+        }
+    </script>
+
+</body>
+
+</html>
